@@ -23,7 +23,7 @@ func (h *EmailHandler) SendBasicEmail(c *gin.Context) {
 	err := h.emailService.SendBasicEmail()
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{
-			"error": "failed to send email",
+			"error": err.Error(),
 		})
 	}
 
