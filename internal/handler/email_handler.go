@@ -1,7 +1,6 @@
 package handler
 
 import (
-	"fmt"
 	"microservice/internal/dto"
 	"microservice/internal/service"
 	"net/http"
@@ -25,6 +24,7 @@ func (h *EmailHandler) SendBasicEmail(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{
 			"error": err.Error(),
 		})
+		return
 	}
 
 	c.JSON(http.StatusOK, "email sent successfully")
@@ -35,12 +35,10 @@ func (h *EmailHandler) SendVerificationEmail(c *gin.Context) {
 
 	if err := c.ShouldBindJSON(&emailRequest); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{
-			"error": "missing or invalid email request object",
+			"error": err.Error(),
 		})
 		return
 	}
-
-	fmt.Print("DTO", emailRequest)
 
 	msg, err := h.emailService.SendVerificationEmail(emailRequest)
 	if err != nil {

@@ -48,7 +48,7 @@ func (s *EmailService) SendVerificationEmail(emailRequest dto.EmailRequest) (str
 		emailBody = templates.GenerateResetPasswordHTML(emailRequest.Code)
 		emailTitle = "Reset Password"
 	default:
-		return "", errors.New("invalid email type")
+		return "", errors.New("invalid request type")
 	}
 
 	params := &resend.SendEmailRequest{
